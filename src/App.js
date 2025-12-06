@@ -1,25 +1,59 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
+import "./App.css"; 
+import TaskManager from "./TaskManager";
+import { Auth } from "./Auth";
+import { supabase } from "./supabaseClient";
 
-function App() {
+
+export default function App() {
+ 
+  const [session, setSession] = useState(null)
+
+  const fetchSession = async () => {
+    const currentSession = await supabase.auth.getSession();
+    console.log(currentSession.data.session);
+    setSession(currentSession.data.session);
+  }
+
+  useEffect (() => {
+   fetchSession();
+
+   const {data:authListner} = supabase.auth.onAuthStateChange((_event, session) => {
+    setSession(session)
+   }, [])
+
+   return () =>{
+    authListner.subscription.unsubscribe()
+   }
+  },[])
+
+  const logout = async () => {
+    await supabase.auth.signOut();
+  }
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <>
+      {
+      session ? (
+        <>
+          <button onClick={logout}>LogOut</button>
+          <TaskManager session={session}/>
+        </>
+        )
+        :(
+        <Auth/>
+      )}
+    </>
+  )
 }
 
-export default App;
+
+
+
+
+
+
+
+ 
+
+
+
