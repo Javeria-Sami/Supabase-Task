@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/Supabase-Task/static/css/main.f395699a.css",
+    "main.js": "/Supabase-Task/static/js/main.a0875625.js",
+    "static/js/453.808b803e.chunk.js": "/Supabase-Task/static/js/453.808b803e.chunk.js",
+    "index.html": "/Supabase-Task/index.html",
+    "main.f395699a.css.map": "/Supabase-Task/static/css/main.f395699a.css.map",
+    "main.a0875625.js.map": "/Supabase-Task/static/js/main.a0875625.js.map",
+    "453.808b803e.chunk.js.map": "/Supabase-Task/static/js/453.808b803e.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.f395699a.css",
+    "static/js/main.a0875625.js"
+  ]
+}
